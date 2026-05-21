@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verificar Certificado</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #f5f3f0, #e8e4f0); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .container { max-width: 500px; width: 100%; background: #fff; border-radius: 24px; padding: 48px 36px; box-shadow: 0 20px 60px rgba(0,0,0,0.06); text-align: center; }
+  h1 { font-size: 28px; font-weight: 800; color: #1a237e; margin-bottom: 8px; }
+  p { color: #666; margin-bottom: 32px; font-size: 15px; }
+  .input-group { display: flex; gap: 12px; margin-bottom: 20px; }
+  input { flex: 1; padding: 14px 18px; font-size: 16px; border: 2px solid #eee; border-radius: 12px; outline: none; font-family: monospace; transition: border-color 0.3s; }
+  input:focus { border-color: #1a237e; }
+  button { background: #1a237e; color: #fff; border: none; padding: 14px 28px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+  button:hover { background: #283593; }
+  .result { display: none; margin-top: 24px; padding: 24px; border-radius: 16px; }
+  .valid { background: #e8f5e9; border: 2px solid #4caf50; display: block; }
+  .invalid { background: #fbe9e7; border: 2px solid #ff5722; display: block; }
+  .result-icon { font-size: 48px; margin-bottom: 12px; }
+  .result h2 { font-size: 20px; margin-bottom: 8px; }
+  .result-detail { font-size: 14px; color: #555; margin-top: 8px; }
+  .footer { margin-top: 32px; font-size: 13px; color: #bbb; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div style="font-size: 48px; margin-bottom: 16px;">🏆</div>
+  <h1>Verificar Certificado</h1>
+  <p>Introduce el ID del certificado que aparece en el QR para verificar su autenticidad.</p>
+  
+  <div class="input-group">
+    <input type="text" id="certId" placeholder="Ej: CERT-DEMO-001" onkeydown="if(event.key==='Enter') verificar()">
+    <button onclick="verificar()">Verificar</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="result-icon" id="resultIcon">✅</div>
+    <h2 id="resultTitle">Certificado Válido</h2>
+    <p id="resultMsg">Este certificado ha sido verificado correctamente.</p>
+    <div class="result-detail" id="resultDetail"></div>
+  </div>
+  
+  <div class="footer">Home Office Pro © 2026 — Sistema de verificación de certificados</div>
+</div>
+
+<script>
+const certificadosValidos = {
+  "CERT-DEMO-001": { nombre: "Guillermo Menendez", curso: "Trabajo desde Casa con Office", fecha: "Mayo 2026" }
+};
+
+function verificar() {
+  const id = document.getElementById('certId').value.trim().toUpperCase();
+  const result = document.getElementById('result');
+  const icon = document.getElementById('resultIcon');
+  const title = document.getElementById('resultTitle');
+  const msg = document.getElementById('resultMsg');
+  const detail = document.getElementById('resultDetail');
+  
+  result.className = 'result';
+  
+  if (certificadosValidos[id]) {
+    const c = certificadosValidos[id];
+    result.className = 'result valid';
+    icon.textContent = '✅';
+    title.textContent = '✅ Certificado Válido';
+    msg.textContent = `Este certificado pertenece a ${c.nombre} y es auténtico.`;
+    detail.innerHTML = `<strong>Curso:</strong> ${c.curso}<br><strong>Fecha:</strong> ${c.fecha}<br><strong>ID:</strong> ${id}`;
+  } else {
+    result.className = 'result invalid';
+    icon.textContent = '❌';
+    title.textContent = '❌ Certificado No Encontrado';
+    msg.textContent = 'El ID introducido no corresponde a ningún certificado válido. Verifica el código e intenta de nuevo.';
+    detail.innerHTML = '';
+  }
+}
+</script>
+</body>
+</html>

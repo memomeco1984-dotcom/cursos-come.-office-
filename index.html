@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trabajo desde Casa con Office | Curso Premium</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #faf9f8; color: #1a1a2e; line-height: 1.6; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== HERO ===== */
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: linear-gradient(135deg, #faf9f8 0%, #e8e4f0 50%, #f0ece8 100%); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%231a237e" stop-opacity="0.03"/><stop offset="100%" stop-color="%23c9a84c" stop-opacity="0.05"/></linearGradient></defs><circle cx="200" cy="150" r="300" fill="%231a237e" opacity="0.03"/><circle cx="1200" cy="600" r="400" fill="%23c9a84c" opacity="0.04"/><circle cx="700" cy="400" r="250" fill="%234a90d9" opacity="0.02"/></svg>'); background-size: cover; }
+  .hero-content { position: relative; z-index: 1; text-align: center; max-width: 800px; padding: 40px 20px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(26,35,126,0.08); backdrop-filter: blur(10px); padding: 8px 20px; border-radius: 100px; font-size: 14px; font-weight: 600; color: #1a237e; margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; background: linear-gradient(135deg, #1a237e, #283593, #3949ab); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { font-size: clamp(1.1rem, 2.5vw, 1.35rem); color: #555; max-width: 640px; margin: 0 auto 32px; font-weight: 400; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #1a237e, #283593); color: #fff; padding: 16px 40px; border-radius: 60px; font-size: 18px; font-weight: 600; text-decoration: none; transition: all 0.3s; box-shadow: 0 8px 30px rgba(26,35,126,0.3); }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(26,35,126,0.4); }
+  .hero-stats { display: flex; gap: 40px; justify-content: center; margin-top: 48px; }
+  .hero-stat { text-align: center; }
+  .hero-stat-value { font-size: 28px; font-weight: 800; color: #1a237e; }
+  .hero-stat-label { font-size: 14px; color: #777; }
+
+  /* ===== SECTIONS ===== */
+  .section { padding: 100px 0; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; color: #1a237e; margin-bottom: 16px; text-align: center; }
+  .section-subtitle { font-size: 1.1rem; color: #666; text-align: center; max-width: 600px; margin: 0 auto 60px; }
+
+  /* ===== PROBLEM ===== */
+  .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .problem-card { background: rgba(255,255,255,0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.8); border-radius: 20px; padding: 32px; transition: all 0.3s; opacity: 0; transform: translateY(30px); }
+  .problem-card.show { opacity: 1; transform: translateY(0); }
+  .problem-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(26,35,126,0.08); }
+  .problem-icon { font-size: 36px; margin-bottom: 16px; }
+  .problem-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #1a237e; }
+  .problem-card p { font-size: 15px; color: #666; }
+  .problem-card .solution { margin-top: 16px; padding-top: 16px; border-top: 1px solid #eee; color: #2e7d32; font-weight: 500; font-size: 14px; }
+
+  /* ===== MODULES ===== */
+  .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .module-card { background: rgba(255,255,255,0.8); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.9); border-radius: 16px; padding: 28px; transition: all 0.4s; cursor: default; opacity: 0; transform: translateY(30px); }
+  .module-card.show { opacity: 1; transform: translateY(0); }
+  .module-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(26,35,126,0.1); border-color: rgba(26,35,126,0.15); }
+  .module-header { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+  .module-icon { font-size: 32px; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(26,35,126,0.06), rgba(201,168,76,0.06)); border-radius: 14px; }
+  .module-number { font-size: 12px; font-weight: 700; color: #c9a84c; text-transform: uppercase; letter-spacing: 1px; }
+  .module-card h3 { font-size: 17px; font-weight: 700; color: #1a237e; }
+  .module-card p { font-size: 14px; color: #666; margin-top: 8px; }
+  .module-topics { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .module-topic { background: rgba(26,35,126,0.06); padding: 4px 12px; border-radius: 20px; font-size: 13px; color: #444; }
+
+  /* =ama = INCLUDES = */
+  .includes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .include-item { display: flex; align-items: center; gap: 12px; padding: 20px; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); border-radius: 14px; border: 1px solid rgba(255,255,255,0.8); opacity: 0; transform: translateX(-20px); }
+  .include-item.show { opacity: 1; transform: translateX(0); }
+  .include-item span:first-child { font-size: 24px; }
+  .include-item span:last-child { font-weight: 500; font-size: 15px; color: #333; }
+
+  /* ===== CERTIFICATE SHOWCASE ===== */
+  .cert-preview { max-width: 500px; margin: 40px auto; background: #fff; border-radius: 20px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.06); border: 1px solid #eee; text-align: center; position: relative; overflow: hidden; }
+  .cert-preview::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #1a237e, #c9a84c); }
+  .cert-logo { font-size: 20px; font-weight: 800; color: #1a237e; margin-bottom: 24px; letter-spacing: -0.5px; }
+  .cert-title { font-size: 22px; font-weight: 700; color: #1a237e; margin-bottom: 8px; }
+  .cert-name { font-size: 28px; font-weight: 800; margin: 16px 0; color: #1a1a2e; font-style: italic; }
+  .cert-desc { font-size: 14px; color: #666; margin-bottom: 20px; }
+  .cert-qr { width: 80px; height: 80px; margin: 16px auto; background: #f0f0f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #999; border: 2px dashed #ddd; }
+  .cert-seal { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #c9a84c, #b8942e); color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .testimonial-card { background: rgba(255,255,255,0.8); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.9); border-radius: 16px; padding: 28px; transition: all 0.3s; }
+  .testimonial-card:hover { transform: translateY(-3px); }
+  .testimonial-stars { color: #c9a84c; font-size: 18px; margin-bottom: 12px; }
+  .testimonial-text { font-size: 15px; color: #444; font-style: italic; margin-bottom: 16px; line-height: 1.7; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .testimonial-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #e0d6f0, #c9a84c33); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .testimonial-name { font-weight: 600; font-size: 14px; color: #1a237e; }
+  .testimonial-role { font-size: 13px; color: #888; }
+
+  /* ===== PRICING ===== */
+  .pricing { background: linear-gradient(135deg, #1a237e 0%, #283593 100%); border-radius: 24px; padding: 60px 40px; text-align: center; color: #fff; margin-top: 40px; }
+  .pricing h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; margin-bottom: 12px; color: #fff; }
+  .pricing .section-subtitle { color: rgba(255,255,255,0.7); margin-bottom: 32px; }
+  .pricing-amount { font-size: 64px; font-weight: 800; letter-spacing: -2px; }
+  .pricing-currency { font-size: 32px; font-weight: 600; vertical-align: super; }
+  .pricing-period { font-size: 18px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .pricing-cta { display: inline-flex; align-items: center; gap: 12px; background: #fff; color: #1a237e; padding: 18px 48px; border-radius: 60px; font-size: 18px; font-weight: 700; text-decoration: none; margin: 32px 0 16px; transition: all 0.3s; box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+  .pricing-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+  .pricing-guarantee { font-size: 14px; color: rgba(255,255,255,0.5); }
+  .pricing-features { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin: 24px 0; }
+  .pricing-features span { background: rgba(255,255,255,0.1); padding: 8px 20px; border-radius: 30px; font-size: 14px; backdrop-filter: blur(5px); }
+
+  /* ===== FAQ ===== */
+  .faq-grid { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item { background: rgba(255,255,255,0.7); backdrop-filter: blur(15px); border-radius: 14px; border: 1px solid rgba(255,255,255,0.8); overflow: hidden; transition: all 0.3s; }
+  .faq-q { padding: 20px 24px; font-weight: 600; font-size: 16px; color: #1a237e; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+  .faq-q:hover { background: rgba(26,35,126,0.03); }
+  .faq-arrow { font-size: 14px; transition: transform 0.3s; color: #c9a84c; }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; padding: 0 24px; font-size: 15px; color: #555; line-height: 1.7; }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 24px 20px; }
+
+  /* ===== FOOTER ===== */
+  footer { text-align: center; padding: 40px 0; border-top: 1px solid #eee; font-size: 14px; color: #888; }
+
+  /* ===== FADE-IN ANIMATION ===== */
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeLeft { to { opacity: 1; transform: translateX(0); } }
+  .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+  .fade-up.show { opacity: 1; transform: translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero-stats { flex-direction: column; gap: 16px; }
+    .pricing { padding: 40px 24px; }
+    .pricing-amount { font-size: 48px; }
+    .module-card, .problem-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🏆 Curso más vendido en 2025</div>
+    <h1>Trabaja desde Casa como un Profesional</h1>
+    <p>Domina Office, organiza tu tiempo y construye una rutina de trabajo remoto que realmente funcione. Sin caos, sin distracciones, sin estrés.</p>
+    <a href="#pricing" class="hero-cta">🎯 Quiero el Curso</a>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-value">6</div><div class="hero-stat-label">Módulos</div></div>
+      <div class="hero-stat"><div class="hero-stat-value">2h</div><div class="hero-stat-label">Contenido</div></div>
+      <div class="hero-stat"><div class="hero-stat-value">✅</div><div class="hero-stat-label">Certificado QR</div></div>
+      <div class="hero-stat"><div class="hero-stat-value">📄</div><div class="hero-stat-label">Plantillas</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEMA-SOLUCIÓN ===== -->
+<section class="section" id="problema">
+  <div class="container">
+    <h2 class="section-title">¿Te suena familiar?</h2>
+    <p class="section-subtitle">Trabajar desde casa suena bien, pero sin organización se vuelve un caos.</p>
+    <div class="problem-grid">
+      <div class="problem-card fade-up">
+        <div class="problem-icon">😵‍💫</div>
+        <h3>No sabes por dónde empezar</h3>
+        <p>El escritorio desordenado, mil archivos sin nombre, el correo desbordado. No es falta de disciplina — es falta de sistema.</p>
+        <div class="solution">✅ Aprenderás a estructurar tu espacio digital y físico</div>
+      </div>
+      <div class="problem-card fade-up">
+        <div class="problem-icon">📱</div>
+        <h3>Las distracciones te ganan</h3>
+        <p>El móvil, la tele, la nevera, la familia... En casa hay mil cosas compitiendo por tu atención. Sin método, pierdes el foco.</p>
+        <div class="solution">✅ Técnicas probadas para mantener la concentración</div>
+      </div>
+      <div class="problem-card fade-up">
+        <div class="problem-icon">📊</div>
+        <h3>Office te come el tiempo</h3>
+        <p>Word que no formatea bien, Excel que no entiendes, reuniones de Teams que no terminan. Pierdes horas en lo básico.</p>
+        <div class="solution">✅ Trucos de Office que te ahorrarán horas cada semana</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MÓDULOS ===== -->
+<section class="section" style="background: #f5f3f0;" id="modulos">
+  <div class="container">
+    <h2 class="section-title">Contenido del Curso</h2>
+    <p class="section-subtitle">6 módulos prácticos, directos al grano. Nada de teoría vacía.</p>
+    <div class="modules-grid">
+      <div class="module-card fade-up">
+        <div class="module-header">
+          <div class="module-icon">🪑</div>
+          <div>
+            <div class="module-number">Módulo 1</div>
+            <h3>Tu Estación de Trabajo</h3>
+          </div>
+        </div>
+        <p>Configura tu espacio físico y digital. Escritorio, silla, iluminación y las reglas de oro del home office.</p>
+        <div class="module-topics">
+          <span class="module-topic">Ergonomía</span>
+          <span class="module-topic">Setup mínimo</span>
+          <span class="module-topic">Horarios</span>
+        </div>
+      </div>
+      <div class="module-card fade-up">
+        <div class="module-header">
+          <div class="module-icon">📁</div>
+          <div>
+            <div class="module-number">Módulo 2</div>
+            <h3>Organización Digital</h3>
+          </div>
+        </div>
+        <p>OneDrive, Outlook y Calendario al servicio de tu productividad. Bandeja cero y estructura de archivos impecable.</p>
+        <div class="module-topics">
+          <span class="module-topic">OneDrive</span>
+          <span class="module-topic">Outlook</span>
+          <span class="module-topic">Calendario</span>
+        </div>
+      </div>
+      <div class="module-card fade-up">
+        <div class="module-header">
+          <div class="module-icon">📝</div>
+          <div>
+            <div class="module-number">Módulo 3</div>
+            <h3>Office Esencial</h3>
+          </div>
+        </div>
+        <p>Word, Excel y Powerpoint — lo que realmente necesitas saber. Plantillas, fórmulas y presentaciones sin complicarse.</p>
+        <div class="module-topics">
+          <span class="module-topic">Word</span>
+          <span class="module-topic">Excel</span>
+          <span class="module-topic">PowerPoint</span>
+        </div>
+      </div>
+      <div class="module-card fade-up">
+        <div class="module-header">
+          <div class="module-icon">🎥</div>
+          <div>
+            <div class="module-number">Módulo 4</div>
+            <h3>Reuniones y Comunicación</h3>
+          </div>
+        </div>
+        <p>Teams, netiqueta, correos efectivos. Cómo comunicarte como un profesional en remoto.</p>
+        <div class="module-topics">
+          <span class="module-topic">Teams</span>
+          <span class="module-topic">Netiqueta</span>
+          <span class="module-topic">Correo</span>
+        </div>
+      </div>
+      <div class="module-card fade-up">
+        <div class="module-header">
+          <div class="module-icon">⏰</div>
+          <div>
+            <div class="module-number">Módulo 5</div>
+            <h3>Productividad y Hábitos</h3>
+          </div>
+        </div>
+        <p>Pomodoro, priorización, gestión de distracciones. Herramientas para ser productivo sin quemarte.</p>
+        <div class="module-topics">
+          <span class="module-topic">Pomodoro</span>
+          <span class="module-topic">Priorización</span>
+          <span class="module-topic">Hábitos</span>
+        </div>
+      </div>
+      <div class="module-card fade-up">
+        <div class="module-header">
+          <div class="module-icon">🔒</div>
+          <div>
+            <div class="module-number">Módulo 6</div>
+            <h3>Seguridad y Buenas Prácticas</h3>
+          </div>
+        </div>
+        <p>Contraseñas, VPN, backups y ciberseguridad básica. Protégete trabajando desde casa.</p>
+        <div class="module-topics">
+          <span class="module-topic">Contraseñas</span>
+          <span class="module-topic">Backups</span>
+          <span class="module-topic">Seguridad</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INCLUYE ===== -->
+<section class="section" id="incluye">
+  <div class="container">
+    <h2 class="section-title">Todo lo que incluye</h2>
+    <p class="section-subtitle">No es solo un curso — es un kit completo para trabajar remoto.</p>
+    <div class="includes-grid" style="max-width: 800px; margin: 0 auto;">
+      <div class="include-item fade-up"><span>🎬</span><span>6 Módulos en video</span></div>
+      <div class="include-item fade-up"><span>📄</span><span>Plantillas descargables</span></div>
+      <div class="include-item fade-up"><span>🏆</span><span>Certificado con QR</span></div>
+      <div class="include-item fade-up"><span>🔄</span><span>Acceso de por vida</span></div>
+      <div class="include-item fade-up"><span>📱</span><span>Acceso desde móvil</span></div>
+      <div class="include-item fade-up"><span>🆕</span><span>Actualizaciones gratis</span></div>
+    </div>
+
+    <!-- CERTIFICATE PREVIEW -->
+    <div class="cert-preview fade-up">
+      <div class="cert-logo">🏠 HOME OFFICE PRO</div>
+      <div class="cert-title">Certificado de Finalización</div>
+      <div class="cert-name">«Nombre del Alumno»</div>
+      <div class="cert-desc">Ha completado satisfactoriamente el curso Trabajo desde Casa con Office — 6 módulos, 2 horas de contenido práctico.</div>
+      <div class="cert-qr">📱 QR de verificación</div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; font-size: 13px; color: #888;">
+        <span>Fecha: Mayo 2026</span>
+        <span class="cert-seal">✅ Verificado</span>
+        <span>ID: HC-2026-001</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section" style="background: #f5f3f0;">
+  <div class="container">
+    <h2 class="section-title">Lo que dicen nuestros alumnos</h2>
+    <p class="section-subtitle">Personas reales que transformaron su forma de trabajar.</p>
+    <div class="testimonials">
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <div class="testimonial-text">"Antes perdía horas organizando mis archivos. Ahora tengo un sistema que funciona. Lo mejor: las plantillas de Excel me cambiaron la vida."</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👩‍💼</div>
+          <div><div class="testimonial-name">María G.</div><div class="testimonial-role">Asistente Virtual</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <div class="testimonial-text">"Creía que sabía Office hasta que hice este curso. Los trucos de Outlook y el calendario me ahorran como 3 horas a la semana."</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👨‍💻</div>
+          <div><div class="testimonial-name">Carlos R.</div><div class="testimonial-role">Freelancer</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <div class="testimonial-text">"El módulo de seguridad me hizo darme cuenta de los riesgos que tenía. Ahora trabajo tranquila sabiendo que mis datos están protegidos."</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👩‍🎓</div>
+          <div><div class="testimonial-name">Ana L.</div><div class="testimonial-role">Estudiante</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="pricing fade-up">
+      <h2>Comienza hoy</h2>
+      <p class="section-subtitle">Inversión única. Acceso de por vida.</p>
+      <div class="pricing-amount"><span class="pricing-currency">$</span>19</div>
+      <div class="pricing-period">USD — pago único</div>
+      <div class="pricing-features">
+        <span>🎬 6 módulos</span>
+        <span>📄 Plantillas</span>
+        <span>🏆 Certificado QR</span>
+        <span>🔄 Actualizaciones</span>
+      </div>
+      <a href="#" class="pricing-cta">💳 Comprar Ahora</a>
+      <div class="pricing-guarantee">🔒 Pago seguro • 7 días de garantía • Acceso inmediato</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq">
+  <div class="container">
+    <h2 class="section-title">Preguntas Frecuentes</h2>
+    <p class="section-subtitle">Resolvemos tus dudas antes de comprar.</p>
+    <div class="faq-grid">
+      <div class="faq-item fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">¿Necesito experiencia previa? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">No. El curso está diseñado para principiantes. Solo necesitas un ordenador con Office o acceso a Office Online (gratis).</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">¿Cómo obtengo el certificado? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Al completar los 6 módulos, recibirás un certificado digital con código QR único que cualquiera puede verificar online.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">¿Cuánto dura el acceso? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Acceso de por vida. Una vez comprado, puedes verlo cuando quieras, las veces que quieras.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">¿Qué métodos de pago aceptan? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Aceptamos PayPal y tarjetas de crédito/débito. Pago 100% seguro. Si no te gusta, te devolvemos el dinero en 7 días.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">¿Tiene garantía? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Sí. 7 días de satisfacción garantizada. Si el curso no cumple tus expectativas, te reembolsamos el 100%.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <p style="font-weight: 700; color: #1a237e; font-size: 16px;">🏠 Home Office Pro</p>
+    <p style="margin: 8px 0;">© 2026 — Todos los derechos reservados</p>
+    <p>Hecho con 💙 para quienes quieren trabajar mejor desde casa</p>
+  </div>
+</footer>
+
+<script>
+  // Fade-in observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // FAQ: close others when opening one
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', function() {
+      const parent = this.parentElement;
+      const isOpen = parent.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('open'));
+      // Toggle this one
+      if (!isOpen) parent.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
