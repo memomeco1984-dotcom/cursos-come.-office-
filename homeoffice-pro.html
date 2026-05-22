@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeOffice Pro · Work From Home Like a Pro</title>
+<meta name="description" content="Master remote work. 6 modules, 18 videos, certified QR. Learn to organize, communicate, and thrive working from home.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#0a0a1a;color:#fff;overflow-x:hidden;line-height:1.6}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 40px;display:flex;justify-content:space-between;align-items:center;transition:all .4s ease}
+header.scrolled{background:rgba(10,10,26,.92);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);padding:10px 40px;border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font-family:'Poppins',sans-serif;font-size:1.35rem;font-weight:800;background:linear-gradient(135deg,#00d2ff,#3a7bd5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span{-webkit-text-fill-color:initial;background:none;font-size:1.3rem}
+.lang-selector{display:flex;align-items:center;gap:6px}
+.lang-selector select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;padding:8px 14px;border-radius:8px;font-size:.82rem;font-family:'Inter',sans-serif;cursor:pointer;outline:none;transition:all .3s;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:32px}
+.lang-selector select:hover{border-color:rgba(0,210,255,.35)}
+.lang-selector select option{background:#0a0a1a;color:#fff}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding-top:80px}
+.hero-canvas{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden}
+.hero-gradient{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#0a0a1a 0%,#0d2137 40%,#0a0a1a 70%,#0d1428 100%);background-size:400% 400%;animation:gradientShift 18s ease infinite}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero-gradient::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 25% 20%,rgba(0,210,255,.05) 0%,transparent 50%),radial-gradient(ellipse at 75% 80%,rgba(58,123,213,.07) 0%,transparent 50%)}
+
+/* Particles */
+.particles{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.particle{position:absolute;width:4px;height:4px;background:rgba(0,210,255,.3);border-radius:50%;animation:float linear infinite}
+.particle:nth-child(1){left:10%;top:20%;animation-duration:12s;animation-delay:0s;width:5px;height:5px}
+.particle:nth-child(2){left:25%;top:60%;animation-duration:15s;animation-delay:1s;width:3px;height:3px;background:rgba(58,123,213,.3)}
+.particle:nth-child(3){left:40%;top:30%;animation-duration:10s;animation-delay:2s;width:4px;height:4px}
+.particle:nth-child(4){left:55%;top:70%;animation-duration:14s;animation-delay:0.5s;width:3px;height:3px;background:rgba(0,210,255,.2)}
+.particle:nth-child(5){left:70%;top:25%;animation-duration:11s;animation-delay:3s;width:6px;height:6px;background:rgba(58,123,213,.2)}
+.particle:nth-child(6){left:85%;top:55%;animation-duration:13s;animation-delay:1.5s;width:4px;height:4px}
+.particle:nth-child(7){left:15%;top:80%;animation-duration:16s;animation-delay:2.5s;width:3px;height:3px;background:rgba(0,210,255,.15)}
+.particle:nth-child(8){left:90%;top:15%;animation-duration:9s;animation-delay:4s;width:5px;height:5px;background:rgba(58,123,213,.25)}
+.particle:nth-child(9){left:50%;top:50%;animation-duration:18s;animation-delay:0s;width:2px;height:2px}
+.particle:nth-child(10){left:35%;top:85%;animation-duration:12s;animation-delay:3.5s;width:4px;height:4px}
+@keyframes float{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100vh) translateX(50px);opacity:0}}
+
+.hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(10,10,26,.3) 0%,rgba(10,10,26,.6) 100%);z-index:1}
+.hero-content{position:relative;z-index:3;max-width:800px;padding:20px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:7px 20px;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.2);border-radius:50px;font-size:.78rem;font-weight:600;color:#00d2ff;margin-bottom:24px;letter-spacing:.3px;animation:fadeInDown 0.8s ease}
+.hero h1{font-family:'Poppins',sans-serif;font-size:clamp(2rem,4.5vw,3.8rem);font-weight:800;line-height:1.1;margin-bottom:16px;animation:fadeInUp 0.8s ease 0.2s both}
+.hero h1 .gradient-text{background:linear-gradient(135deg,#00d2ff,#3a7bd5,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(1rem,1.3vw,1.15rem);color:rgba(255,255,255,.65);margin-bottom:24px;max-width:580px;margin-left:auto;margin-right:auto;line-height:1.7;animation:fadeInUp 0.8s ease 0.4s both}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeInUp 0.8s ease 0.6s both}
+.hero-price-container{margin-bottom:20px;animation:fadeInUp 0.8s ease 0.5s both}
+.hero-price{font-size:2.8rem;font-weight:800;background:linear-gradient(135deg,#00d2ff,#3a7bd5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-price small{font-size:.95rem;font-weight:400;opacity:.5;-webkit-text-fill-color:rgba(255,255,255,.5)}
+.trust-line{display:flex;gap:24px;justify-content:center;margin-top:24px;font-size:.82rem;color:rgba(255,255,255,.45);animation:fadeInUp 0.8s ease 0.8s both}
+.trust-line span{display:flex;align-items:center;gap:6px}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+
+/* SVG Illustrations floating */
+.floating-svg{position:absolute;z-index:2;pointer-events:none;animation:floatSVG 6s ease-in-out infinite}
+.floating-svg:nth-child(2){animation-delay:-2s}
+.floating-svg:nth-child(3){animation-delay:-4s}
+@keyframes floatSVG{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.svg-left{left:4%;top:20%;width:160px;opacity:.7}
+.svg-right{right:4%;top:18%;width:160px;opacity:.7}
+.svg-left-2{left:6%;bottom:20%;width:130px;opacity:.5}
+.svg-right-2{right:6%;bottom:18%;width:130px;opacity:.5}
+.svg-center-bg{left:50%;top:50%;transform:translate(-50%,-50%);width:300px;opacity:.08;animation:none}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 36px;border-radius:50px;font-weight:700;font-size:.95rem;text-decoration:none;transition:all .35s cubic-bezier(.4,0,.2,1);cursor:pointer;border:none;font-family:'Inter',sans-serif}
+.btn-primary{background:linear-gradient(135deg,#00d2ff,#3a7bd5);color:#fff;box-shadow:0 4px 30px rgba(0,210,255,.25)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(0,210,255,.4)}
+.btn-ghost{border:2px solid rgba(255,255,255,.25);color:#fff;background:transparent}
+.btn-ghost:hover{border-color:rgba(0,210,255,.6);background:rgba(0,210,255,.06);transform:translateY(-2px)}
+
+/* Sections */
+section{padding:90px 40px;max-width:1120px;margin:auto}
+.section-title{font-family:'Poppins',sans-serif;font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:800;text-align:center;margin-bottom:12px}
+.section-subtitle{text-align:center;color:rgba(255,255,255,.5);font-size:.95rem;margin-bottom:50px;max-width:600px;margin-left:auto;margin-right:auto}
+.section-divider{width:50px;height:3px;background:linear-gradient(135deg,#00d2ff,#3a7bd5);border-radius:2px;margin:10px auto 40px}
+
+/* Modules Grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.module-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:28px 22px;text-align:center;transition:all .4s ease;position:relative;overflow:hidden}
+.module-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,#00d2ff,transparent);opacity:0;transition:opacity .4s}
+.module-card:hover::before{opacity:1}
+.module-card:hover{transform:translateY(-6px);border-color:rgba(0,210,255,.15);box-shadow:0 12px 40px rgba(0,210,255,.06)}
+.module-card .icon{font-size:2rem;margin-bottom:12px;display:block}
+.module-num{font-size:.7rem;color:rgba(0,210,255,.5);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.module-card h3{font-size:1.05rem;margin-bottom:6px}
+.module-card p{color:rgba(255,255,255,.45);font-size:.82rem;line-height:1.6}
+
+/* Instructor */
+.instructor-section{text-align:center}
+.instructor-avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 20px;background:linear-gradient(135deg,#00d2ff,#3a7bd5,#6366f1);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:2.2rem;font-weight:800;color:#fff;position:relative;animation:pulseGlow 3s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(0,210,255,.2)}50%{box-shadow:0 0 35px rgba(0,210,255,.4)}}
+.instructor-name{font-family:'Poppins',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:4px}
+.instructor-title{color:#00d2ff;font-size:.9rem;font-weight:500;margin-bottom:14px}
+.instructor-bio{max-width:600px;margin:0 auto 20px;color:rgba(255,255,255,.55);font-size:.92rem;line-height:1.7}
+.instructor-stats{display:flex;gap:30px;justify-content:center;flex-wrap:wrap}
+.instructor-stats div{text-align:center}
+.instructor-stats .num{font-size:1.5rem;font-weight:700;color:#fff}
+.instructor-stats .label{font-size:.78rem;color:rgba(255,255,255,.45)}
+
+/* Plans */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.plan-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:40px 28px;text-align:center;transition:all .4s;position:relative}
+.plan-card.featured{border-color:rgba(0,210,255,.3);box-shadow:0 0 50px rgba(0,210,255,.08);background:rgba(0,210,255,.02)}
+.plan-card.featured .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#00d2ff,#3a7bd5);padding:5px 18px;border-radius:20px;font-size:.7rem;font-weight:700;color:#fff;letter-spacing:.5px;text-transform:uppercase}
+.plan-card h3{font-size:1.2rem;margin-bottom:8px}
+.plan-card .plan-price{font-size:2.5rem;font-weight:800;margin:16px 0 4px;background:linear-gradient(135deg,#00d2ff,#3a7bd5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.plan-card .plan-period{font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:18px}
+.plan-card ul{list-style:none;text-align:left;margin:16px 0 24px}
+.plan-card ul li{padding:7px 0;color:rgba(255,255,255,.6);font-size:.85rem;display:flex;align-items:center;gap:8px}
+.plan-card ul li::before{content:'✓';color:#00d2ff;font-weight:700}
+.plan-card .btn{width:100%;justify-content:center}
+
+/* Certificate */
+.cert-showcase{display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap}
+.cert-preview{background:linear-gradient(135deg,#1a1a3a,#0d2137);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:40px;max-width:420px;text-align:center;position:relative;overflow:hidden}
+.cert-preview::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(0,210,255,.03),transparent,rgba(58,123,213,.03),transparent);animation:rotate 8s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.cert-preview>*{position:relative;z-index:1}
+.cert-preview h3{font-size:1.2rem;margin:16px 0 8px}
+.cert-preview p{color:rgba(255,255,255,.5);font-size:.82rem}
+.qr-box{width:140px;height:140px;margin:16px auto;background:rgba(255,255,255,.05);border-radius:12px;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(0,210,255,.3);font-size:.75rem;color:rgba(255,255,255,.4);position:relative;overflow:hidden}
+.qr-box::after{content:'';position:absolute;width:60px;height:60px;background:rgba(0,210,255,.04);border-radius:8px;animation:qrPulse 2s ease-in-out infinite}
+@keyframes qrPulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.1);opacity:.8}}
+
+/* FAQ */
+.faq-item{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:12px;margin-bottom:10px;overflow:hidden;transition:all .3s}
+.faq-item:hover{border-color:rgba(0,210,255,.1)}
+.faq-q{padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.92rem}
+.faq-q .arrow{transition:transform .3s;font-size:.8rem;color:rgba(255,255,255,.4)}
+.faq-item.active .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{padding:0 22px;max-height:0;overflow:hidden;transition:all .4s ease;color:rgba(255,255,255,.5);font-size:.85rem;line-height:1.7}
+.faq-item.active .faq-a{padding:0 22px 18px;max-height:300px}
+
+/* Testimonials */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testimonial-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:28px 22px;text-align:center;transition:all .4s}
+.testimonial-card:hover{transform:translateY(-4px);border-color:rgba(0,210,255,.12)}
+.testimonial-avatar{width:56px;height:56px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,#00d2ff,#3a7bd5);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;color:#fff}
+.testimonial-stars{font-size:.9rem;margin-bottom:8px;color:#fbbf24}
+.testimonial-card blockquote{font-style:italic;color:rgba(255,255,255,.55);font-size:.85rem;line-height:1.6;margin-bottom:12px}
+.testimonial-card cite{font-style:normal;font-size:.8rem;color:rgba(255,255,255,.35)}
+.testimonial-card cite strong{color:rgba(255,255,255,.7);font-weight:600}
+
+/* Footer */
+footer{background:#050510;padding:50px 40px 30px;margin-top:40px}
+.footer-grid{max-width:1120px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:30px}
+footer h4{font-size:.85rem;font-weight:700;margin-bottom:14px;color:rgba(255,255,255,.7)}
+footer a{display:block;color:rgba(255,255,255,.35);text-decoration:none;font-size:.82rem;padding:4px 0;transition:color .3s}
+footer a:hover{color:#00d2ff}
+footer .footer-logo{font-family:'Poppins',sans-serif;font-size:1.2rem;font-weight:800;background:linear-gradient(135deg,#00d2ff,#3a7bd5);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+footer p{color:rgba(255,255,255,.25);font-size:.78rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.05);padding-top:20px;text-align:center;max-width:1120px;margin:auto}
+
+/* Fade-in animation */
+.fade-in{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.4,0,.2,1)}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* Responsive */
+@media(max-width:900px){
+  .grid-3,.plans-grid,.testimonials-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  section{padding:60px 16px}
+  header{padding:12px 16px}
+  .hero h1{font-size:1.7rem}
+  .hero-price{font-size:2rem}
+  .trust-line{flex-direction:column;gap:8px}
+  .lang-selector select{padding:6px 28px 6px 10px;font-size:.75rem}
+  .floating-svg{display:none}
+  .plans-grid{gap:14px}
+  .cert-showcase{flex-direction:column}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<header id="header">
+  <a href="#inicio" class="logo"><span>⌨️</span> HomeOffice Pro</a>
+  <nav style="display:flex;align-items:center;gap:14px">
+    <a href="#modulos" style="color:rgba(255,255,255,.7);text-decoration:none;font-size:.82rem;transition:color .3s" class="nav-link" data-key="nav_modules">Modules</a>
+    <a href="#instructor" style="color:rgba(255,255,255,.7);text-decoration:none;font-size:.82rem;transition:color .3s" class="nav-link" data-key="nav_instructor">Instructor</a>
+    <a href="#planes" style="color:rgba(255,255,255,.7);text-decoration:none;font-size:.82rem;transition:color .3s" class="nav-link" data-key="nav_pricing">Pricing</a>
+    <div class="lang-selector">
+      <select id="langSelect" onchange="switchLang(this.value)">
+        <option value="en">🇬🇧 EN</option>
+        <option value="de">🇩🇪 DE</option>
+        <option value="es">🇪🇸 ES</option>
+      </select>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-canvas">
+    <div class="hero-gradient"></div>
+    <div class="particles">
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+    <!-- Floating SVG Illustrations -->
+    <div class="floating-svg svg-left">
+      <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <rect x="10" y="35" width="60" height="40" rx="4" fill="rgba(0,210,255,.15)" stroke="rgba(0,210,255,.3)" stroke-width="1"/>
+        <rect x="15" y="40" width="20" height="15" rx="2" fill="rgba(0,210,255,.2)"/>
+        <rect x="38" y="40" width="28" height="20" rx="2" fill="rgba(58,123,213,.15)"/>
+        <rect x="15" y="58" width="50" height="3" rx="1" fill="rgba(255,255,255,.1)"/>
+        <rect x="15" y="63" width="30" height="3" rx="1" fill="rgba(255,255,255,.07)"/>
+        <circle cx="95" cy="30" r="8" fill="rgba(0,210,255,.1)" stroke="rgba(0,210,255,.2)" stroke-width="1"/>
+        <path d="M91 30h8M95 26v8" stroke="rgba(0,210,255,.3)" stroke-width="1.5"/>
+        <path d="M85 58l10-5 10 5" fill="none" stroke="rgba(0,210,255,.2)" stroke-width="1"/>
+        <rect x="82" y="60" width="26" height="18" rx="3" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.1)" stroke-width=".5"/>
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,-5;0,0" dur="4s" repeatCount="indefinite"/>
+      </svg>
+    </div>
+    <div class="floating-svg svg-right">
+      <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <circle cx="60" cy="35" r="22" fill="rgba(58,123,213,.08)" stroke="rgba(0,210,255,.2)" stroke-width="1"/>
+        <circle cx="60" cy="35" r="16" fill="rgba(0,210,255,.06)" stroke="rgba(0,210,255,.15)" stroke-width=".8"/>
+        <circle cx="55" cy="30" r="3" fill="rgba(255,255,255,.15)"/>
+        <path d="M52 38l4-2 4 2" fill="none" stroke="rgba(0,210,255,.2)" stroke-width="1"/>
+        <rect x="35" y="62" width="50" height="22" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" stroke-width=".5"/>
+        <rect x="40" y="65" width="12" height="8" rx="1" fill="rgba(0,210,255,.12)"/>
+        <rect x="55" y="65" width="8" height="8" rx="1" fill="rgba(58,123,213,.1)"/>
+        <rect x="66" y="65" width="14" height="8" rx="1" fill="rgba(0,210,255,.08)"/>
+        <line x1="40" y1="85" x2="80" y2="85" stroke="rgba(255,255,255,.05)" stroke-width="2"/>
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="5s" repeatCount="indefinite"/>
+      </svg>
+    </div>
+    <div class="floating-svg svg-left-2">
+      <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <rect x="20" y="15" width="60" height="25" rx="3" fill="rgba(58,123,213,.06)" stroke="rgba(0,210,255,.15)" stroke-width=".8"/>
+        <rect x="45" y="20" width="30" height="15" rx="1" fill="rgba(0,210,255,.04)"/>
+        <circle cx="30" cy="28" r="4" fill="rgba(0,210,255,.1)"/>
+        <rect x="15" y="45" width="70" height="30" rx="4" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.06)" stroke-width=".5"/>
+        <rect x="20" y="50" width="16" height="12" rx="2" fill="rgba(0,210,255,.08)"/>
+        <rect x="40" y="50" width="24" height="16" rx="2" fill="rgba(58,123,213,.06)"/>
+        <rect x="68" y="50" width="12" height="20" rx="2" fill="rgba(0,210,255,.05)"/>
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="3.5s" repeatCount="indefinite"/>
+      </svg>
+    </div>
+    <div class="floating-svg svg-right-2">
+      <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <rect x="30" y="10" width="40" height="25" rx="3" fill="rgba(0,210,255,.04)" stroke="rgba(0,210,255,.12)" stroke-width=".8"/>
+        <rect x="35" y="14" width="30" height="6" rx="1" fill="rgba(0,210,255,.06)"/>
+        <rect x="35" y="23" width="8" height="4" rx="1" fill="rgba(58,123,213,.08)"/>
+        <rect x="46" y="23" width="8" height="4" rx="1" fill="rgba(0,210,255,.06)"/>
+        <rect x="57" y="23" width="8" height="4" rx="1" fill="rgba(58,123,213,.06)"/>
+        <circle cx="55" cy="55" r="15" fill="rgba(58,123,213,.04)" stroke="rgba(0,210,255,.1)" stroke-width=".8"/>
+        <circle cx="55" cy="55" r="8" fill="rgba(0,210,255,.04)" stroke="rgba(0,210,255,.08)" stroke-width=".5"/>
+        <path d="M50 65l5-5 5 5" fill="none" stroke="rgba(0,210,255,.15)" stroke-width="1.5"/>
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,-5;0,0" dur="4.5s" repeatCount="indefinite"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="badge">🏆 <span data-key="badge">Professional Certification Included</span></div>
+    <h1><span data-key="hero_title1">Work From Home</span><br><span class="gradient-text" data-key="hero_title2">Like a Pro</span></h1>
+    <p data-key="hero_sub">Master remote work, organize your time, and build your career from anywhere. Complete course with certified QR diploma.</p>
+    <div class="hero-price-container">
+      <div class="hero-price">$19 <small data-key="lifetime">· Lifetime Access</small></div>
+    </div>
+    <div class="hero-actions">
+      <a href="#planes" class="btn btn-primary">🎯 <span data-key="cta_enroll">Enroll Now</span></a>
+      <a href="#modulos" class="btn btn-ghost">📖 <span data-key="cta_modules">See Modules</span></a>
+    </div>
+    <div class="trust-line">
+      <span>👥 <span data-key="trust_students">10K+ Students</span></span>
+      <span>⭐ <span data-key="trust_rating">4.8 Rating</span></span>
+      <span>📦 <span data-key="trust_modules">6 Modules</span></span>
+      <span>🎓 <span data-key="trust_cert">Certificate</span></span>
+    </div>
+  </div>
+</section>
+<!-- MODULES -->
+<section id="modulos">
+  <h2 class="section-title" data-key="modules_title">What You'll Learn</h2>
+  <div class="section-divider"></div>
+  <p class="section-subtitle" data-key="modules_sub">6 practical modules designed to transform your home office experience</p>
+  <div class="grid-3">
+    <div class="module-card fade-in">
+      <span class="module-num" data-key="mod_01_num">Module 01</span>
+      <span class="icon">🏠</span>
+      <h3 data-key="mod_01_title">Your Workstation</h3>
+      <p data-key="mod_01_desc">Set up your home office like a pro. Ergonomics, essential equipment, lighting, and creating a productive environment.</p>
+    </div>
+    <div class="module-card fade-in">
+      <span class="module-num" data-key="mod_02_num">Module 02</span>
+      <span class="icon">🗂️</span>
+      <h3 data-key="mod_02_title">Digital Organization</h3>
+      <p data-key="mod_02_desc">Master cloud storage, folder structures, email management, and calendar blocking for zero-stress organization.</p>
+    </div>
+    <div class="module-card fade-in">
+      <span class="module-num" data-key="mod_03_num">Module 03</span>
+      <span class="icon">📊</span>
+      <h3 data-key="mod_03_title">Essential Office</h3>
+      <p data-key="mod_03_desc">Professional documents, spreadsheets for task tracking, and fast presentations. Real templates included.</p>
+    </div>
+    <div class="module-card fade-in">
+      <span class="module-num" data-key="mod_04_num">Module 04</span>
+      <span class="icon">🤝</span>
+      <h3 data-key="mod_04_title">Communication</h3>
+      <p data-key="mod_04_desc">Video calls, messaging etiquette, clear professional writing. Make every meeting count from home.</p>
+    </div>
+    <div class="module-card fade-in">
+      <span class="module-num" data-key="mod_05_num">Module 05</span>
+      <span class="icon">⏰</span>
+      <h3 data-key="mod_05_title">Productivity</h3>
+      <p data-key="mod_05_desc">Pomodoro technique, daily prioritization, distraction management. Work smarter, not longer.</p>
+    </div>
+    <div class="module-card fade-in">
+      <span class="module-num" data-key="mod_06_num">Module 06</span>
+      <span class="icon">🔒</span>
+      <h3 data-key="mod_06_title">Safety & Security</h3>
+      <p data-key="mod_06_desc">Strong passwords, VPN, automatic backups, phishing awareness. Stay safe while working remotely.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section id="instructor" class="instructor-section">
+  <h2 class="section-title" data-key="instructor_title">Your Instructor</h2>
+  <div class="section-divider"></div>
+  <div class="fade-in">
+    <div class="instructor-avatar">GM</div>
+    <div class="instructor-name">Guillermo Menéndez</div>
+    <div class="instructor-title" data-key="instructor_role">Home Office Productivity Specialist</div>
+    <p class="instructor-bio" data-key="instructor_bio">With over 10 years of experience in remote work and team management, Guillermo has helped hundreds of professionals build productive home offices. His proven methodology combines practical tools with productivity techniques that actually work.</p>
+    <div class="instructor-stats">
+      <div><div class="num">10+</div><div class="label" data-key="stat_years">Years Experience</div></div>
+      <div><div class="num">2K+</div><div class="label" data-key="stat_students">Students</div></div>
+      <div><div class="num">⭐4.8</div><div class="label" data-key="stat_rating">Average Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="planes">
+  <h2 class="section-title" data-key="pricing_title">Choose Your Plan</h2>
+  <div class="section-divider"></div>
+  <p class="section-subtitle" data-key="pricing_sub">Start your journey to a productive home office today</p>
+  <div class="plans-grid">
+    <div class="plan-card fade-in">
+      <h3 data-key="plan_basic_name">Basic</h3>
+      <div class="plan-price">$9</div>
+      <div class="plan-period" data-key="plan_basic_period">One-time · Lifetime Access</div>
+      <ul>
+        <li data-key="plan_basic_1">3 modules (1-3)</li>
+        <li data-key="plan_basic_2">9 video lessons</li>
+        <li data-key="plan_basic_3">PDF guide included</li>
+        <li data-key="plan_basic_4">Email support</li>
+      </ul>
+      <a href="#" class="btn btn-ghost">🛒 <span data-key="get_started">Get Started</span></a>
+    </div>
+    <div class="plan-card featured fade-in">
+      <div class="tag" data-key="best_value">⭐ BEST VALUE</div>
+      <h3 data-key="plan_complete_name">Complete</h3>
+      <div class="plan-price">$19</div>
+      <div class="plan-period" data-key="plan_complete_period">One-time · Lifetime Access</div>
+      <ul>
+        <li data-key="plan_complete_1">All 6 modules</li>
+        <li data-key="plan_complete_2">18 video lessons</li>
+        <li data-key="plan_complete_3">~2h 45min total</li>
+        <li data-key="plan_complete_4">Certificate with QR</li>
+        <li data-key="plan_complete_5">Free future updates</li>
+        <li data-key="plan_complete_6">Priority support</li>
+      </ul>
+      <a href="#" class="btn btn-primary">🎯 <span data-key="enroll_now">Enroll Now</span></a>
+    </div>
+    <div class="plan-card fade-in">
+      <h3 data-key="plan_pro_name">Pro</h3>
+      <div class="plan-price">$39</div>
+      <div class="plan-period" data-key="plan_pro_period">One-time · Lifetime Access</div>
+      <ul>
+        <li data-key="plan_pro_1">Everything in Complete</li>
+        <li data-key="plan_pro_2">1-on-1 coaching session</li>
+        <li data-key="plan_pro_3">Resume & LinkedIn review</li>
+        <li data-key="plan_pro_4">Job placement tips</li>
+        <li data-key="plan_pro_5">Priority 24h support</li>
+      </ul>
+      <a href="#" class="btn btn-ghost">🚀 <span data-key="go_pro">Go Pro</span></a>
+    </div>
+  </div>
+</section>
+<!-- CERTIFICATE -->
+<section id="certificado">
+  <h2 class="section-title" data-key="cert_title">Your Certificate</h2>
+  <div class="section-divider"></div>
+  <p class="section-subtitle" data-key="cert_sub">A verified digital certificate with unique QR code for your resume and LinkedIn</p>
+  <div class="cert-showcase fade-in">
+    <div class="cert-preview">
+      <div class="qr-box">📍 <span data-key="qr_placeholder">Your QR Code Here</span></div>
+      <h3 data-key="cert_name">Certificate of Completion</h3>
+      <p data-key="cert_desc">Verified by QR · Employers can scan to confirm</p>
+    </div>
+    <div style="text-align:left;max-width:350px">
+      <h3 style="font-size:1rem;margin-bottom:12px;color:rgba(255,255,255,.8)" data-key="cert_why_title">Why a QR Certificate?</h3>
+      <ul style="list-style:none">
+        <li style="padding:6px 0;color:rgba(255,255,255,.5);font-size:.85rem;display:flex;gap:8px">✅ <span data-key="cert_why_1">Employers can verify instantly by scanning the QR code</span></li>
+        <li style="padding:6px 0;color:rgba(255,255,255,.5);font-size:.85rem;display:flex;gap:8px">✅ <span data-key="cert_why_2">Add to your LinkedIn profile with one click</span></li>
+        <li style="padding:6px 0;color:rgba(255,255,255,.5);font-size:.85rem;display:flex;gap:8px">✅ <span data-key="cert_why_3">Unique, tamper-proof verification link</span></li>
+        <li style="padding:6px 0;color:rgba(255,255,255,.5);font-size:.85rem;display:flex;gap:8px">✅ <span data-key="cert_why_4">Includes course hours, date, and student name</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <h2 class="section-title" data-key="testimonials_title">What Students Say</h2>
+  <div class="section-divider"></div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-in">
+      <div class="testimonial-avatar">MJ</div>
+      <div class="testimonial-stars">★★★★★</div>
+      <blockquote data-key="testimonial_1">"This course completely transformed how I work from home. The productivity techniques alone saved me hours every week."</blockquote>
+      <cite><strong>Maria J.</strong> · <span data-key="test_role_1">Remote Project Manager</span></cite>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="testimonial-avatar">AK</div>
+      <div class="testimonial-stars">★★★★★</div>
+      <blockquote data-key="testimonial_2">"The QR certificate was a game-changer for my job applications. Employers actually scan it and verify my skills."</blockquote>
+      <cite><strong>Alex K.</strong> · <span data-key="test_role_2">Freelance Designer</span></cite>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="testimonial-avatar">CS</div>
+      <div class="testimonial-stars">★★★★☆</div>
+      <blockquote data-key="testimonial_3">"I went from chaotic to completely organized in just two weeks. The Office tools section is worth the price alone."</blockquote>
+      <cite><strong>Carlos S.</strong> · <span data-key="test_role_3">Customer Support Lead</span></cite>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <h2 class="section-title" data-key="faq_title">Frequently Asked Questions</h2>
+  <div class="section-divider"></div>
+  <div style="max-width:700px;margin:auto">
+    <div class="faq-item fade-in">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+        <span data-key="faq_1_q">Do I need prior experience?</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a" data-key="faq_1_a">No! This course is designed for beginners. We start from the basics and build up step by step. All you need is a computer and internet connection.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+        <span data-key="faq_2_q">How long is the course?</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a" data-key="faq_2_a">Approximately 2 hours and 45 minutes across 18 video lessons. Each module is bite-sized and focused, so you can learn at your own pace.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+        <span data-key="faq_3_q">Do I get a certificate?</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a" data-key="faq_3_a">Yes! Upon completion, you receive a digital certificate with a unique QR code that employers can scan to verify your achievement.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+        <span data-key="faq_4_q">Is there a money-back guarantee?</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a" data-key="faq_4_a">Absolutely. We offer a 7-day full refund guarantee. If you're not satisfied for any reason, we'll refund your purchase — no questions asked.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+        <span data-key="faq_5_q">How do I access the course?</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a" data-key="faq_5_a">Lifetime access from any device — computer, tablet, or phone. You can watch online or download the videos for offline viewing.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+        <span data-key="faq_6_q">What tools do I need?</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a" data-key="faq_6_a">Just a computer and an internet connection. We cover free tools and Microsoft Office, but most techniques work with any software.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">⌨️ HomeOffice Pro</div>
+      <p style="margin-top:10px;line-height:1.6" data-key="footer_desc">Master remote work. Build your career from anywhere. Professional certification included.</p>
+      <div style="margin-top:14px;font-size:1.3rem;display:flex;gap:12px">
+        <span style="cursor:default">▶️</span>
+        <span style="cursor:default">💼</span>
+        <span style="cursor:default">📷</span>
+        <span style="cursor:default">🐦</span>
+      </div>
+    </div>
+    <div>
+      <h4 data-key="footer_learn">Learn</h4>
+      <a href="#modulos" data-key="footer_modules">Modules</a>
+      <a href="#instructor" data-key="footer_instructor">Instructor</a>
+      <a href="#planes" data-key="footer_pricing">Pricing</a>
+      <a href="#certificado" data-key="footer_cert">Certificate</a>
+    </div>
+    <div>
+      <h4 data-key="footer_support">Support</h4>
+      <a href="#">FAQ</a>
+      <a href="#">Contact</a>
+      <a href="#">Refund Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div>
+      <h4 data-key="footer_company">Company</h4>
+      <a href="#">About</a>
+      <a href="#">Blog</a>
+      <a href="#">Careers</a>
+      <a href="#">Privacy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 HomeOffice Pro. <span data-key="footer_rights">All rights reserved.</span></p>
+  </div>
+</footer>
+<script>
+// Translations: EN (default), DE, ES
+const translations = {
+  en: {
+    nav_modules: "Modules",
+    nav_instructor: "Instructor",
+    nav_pricing: "Pricing",
+    badge: "Professional Certification Included",
+    hero_title1: "Work From Home",
+    hero_title2: "Like a Pro",
+    hero_sub: "Master remote work, organize your time, and build your career from anywhere. Complete course with certified QR diploma.",
+    lifetime: "· Lifetime Access",
+    cta_enroll: "Enroll Now",
+    cta_modules: "See Modules",
+    trust_students: "10K+ Students",
+    trust_rating: "4.8 Rating",
+    trust_modules: "6 Modules",
+    trust_cert: "Certificate",
+    modules_title: "What You'll Learn",
+    modules_sub: "6 practical modules designed to transform your home office experience",
+    mod_01_num: "Module 01", mod_01_title: "Your Workstation", mod_01_desc: "Set up your home office like a pro. Ergonomics, essential equipment, lighting, and creating a productive environment.",
+    mod_02_num: "Module 02", mod_02_title: "Digital Organization", mod_02_desc: "Master cloud storage, folder structures, email management, and calendar blocking for zero-stress organization.",
+    mod_03_num: "Module 03", mod_03_title: "Essential Office", mod_03_desc: "Professional documents, spreadsheets for task tracking, and fast presentations. Real templates included.",
+    mod_04_num: "Module 04", mod_04_title: "Communication", mod_04_desc: "Video calls, messaging etiquette, clear professional writing. Make every meeting count from home.",
+    mod_05_num: "Module 05", mod_05_title: "Productivity", mod_05_desc: "Pomodoro technique, daily prioritization, distraction management. Work smarter, not longer.",
+    mod_06_num: "Module 06", mod_06_title: "Safety & Security", mod_06_desc: "Strong passwords, VPN, automatic backups, phishing awareness. Stay safe while working remotely.",
+    instructor_title: "Your Instructor",
+    instructor_role: "Home Office Productivity Specialist",
+    instructor_bio: "With over 10 years of experience in remote work and team management, Guillermo has helped hundreds of professionals build productive home offices. His proven methodology combines practical tools with productivity techniques that actually work.",
+    stat_years: "Years Experience",
+    stat_students: "Students",
+    stat_rating: "Average Rating",
+    pricing_title: "Choose Your Plan",
+    pricing_sub: "Start your journey to a productive home office today",
+    plan_basic_name: "Basic", plan_basic_period: "One-time · Lifetime Access",
+    plan_basic_1: "3 modules (1-3)", plan_basic_2: "9 video lessons", plan_basic_3: "PDF guide included", plan_basic_4: "Email support",
+    plan_complete_name: "Complete", plan_complete_period: "One-time · Lifetime Access",
+    plan_complete_1: "All 6 modules", plan_complete_2: "18 video lessons", plan_complete_3: "~2h 45min total", plan_complete_4: "Certificate with QR", plan_complete_5: "Free future updates", plan_complete_6: "Priority support",
+    plan_pro_name: "Pro", plan_pro_period: "One-time · Lifetime Access",
+    plan_pro_1: "Everything in Complete", plan_pro_2: "1-on-1 coaching session", plan_pro_3: "Resume & LinkedIn review", plan_pro_4: "Job placement tips", plan_pro_5: "Priority 24h support",
+    best_value: "⭐ BEST VALUE",
+    get_started: "Get Started", enroll_now: "Enroll Now", go_pro: "Go Pro",
+    cert_title: "Your Certificate",
+    cert_sub: "A verified digital certificate with unique QR code for your resume and LinkedIn",
+    qr_placeholder: "Your QR Code Here",
+    cert_name: "Certificate of Completion",
+    cert_desc: "Verified by QR · Employers can scan to confirm",
+    cert_why_title: "Why a QR Certificate?",
+    cert_why_1: "Employers can verify instantly by scanning the QR code",
+    cert_why_2: "Add to your LinkedIn profile with one click",
+    cert_why_3: "Unique, tamper-proof verification link",
+    cert_why_4: "Includes course hours, date, and student name",
+    testimonials_title: "What Students Say",
+    testimonial_1: "This course completely transformed how I work from home. The productivity techniques alone saved me hours every week.",
+    test_role_1: "Remote Project Manager",
+    testimonial_2: "The QR certificate was a game-changer for my job applications. Employers actually scan it and verify my skills.",
+    test_role_2: "Freelance Designer",
+    testimonial_3: "I went from chaotic to completely organized in just two weeks. The Office tools section is worth the price alone.",
+    test_role_3: "Customer Support Lead",
+    faq_title: "Frequently Asked Questions",
+    faq_1_q: "Do I need prior experience?", faq_1_a: "No! This course is designed for beginners. We start from the basics and build up step by step. All you need is a computer and internet connection.",
+    faq_2_q: "How long is the course?", faq_2_a: "Approximately 2 hours and 45 minutes across 18 video lessons. Each module is bite-sized and focused.",
+    faq_3_q: "Do I get a certificate?", faq_3_a: "Yes! Upon completion, you receive a digital certificate with a unique QR code that employers can scan to verify.",
+    faq_4_q: "Is there a money-back guarantee?", faq_4_a: "Absolutely. We offer a 7-day full refund guarantee. If you're not satisfied, we'll refund your purchase — no questions asked.",
+    faq_5_q: "How do I access the course?", faq_5_a: "Lifetime access from any device — computer, tablet, or phone. Watch online or download for offline viewing.",
+    faq_6_q: "What tools do I need?", faq_6_a: "Just a computer and an internet connection. We cover free tools and Microsoft Office techniques.",
+    footer_desc: "Master remote work. Build your career from anywhere. Professional certification included.",
+    footer_learn: "Learn", footer_modules: "Modules", footer_instructor: "Instructor", footer_pricing: "Pricing", footer_cert: "Certificate",
+    footer_support: "Support", footer_company: "Company", footer_rights: "All rights reserved."
+  },
+  de: {
+    nav_modules: "Module",
+    nav_instructor: "Dozent",
+    nav_pricing: "Preise",
+    badge: "🏆 Professionelle Zertifizierung inklusive",
+    hero_title1: "Von Zuhause Arbeiten",
+    hero_title2: "Wie ein Profi",
+    hero_sub: "Meistern Sie Remote-Arbeit, organisieren Sie Ihre Zeit und bauen Sie Ihre Karriere von überall auf. Kompletter Kurs mit zertifiziertem QR-Diplom.",
+    lifetime: "· Lebenslanger Zugang",
+    cta_enroll: "Jetzt Einschreiben",
+    cta_modules: "Module Ansehen",
+    trust_students: "10K+ Studenten",
+    trust_rating: "4.8 Bewertung",
+    trust_modules: "6 Module",
+    trust_cert: "Zertifikat",
+    modules_title: "Was Sie Lernen Werden",
+    modules_sub: "6 praktische Module, die Ihr Home-Office-Erlebnis verwandeln",
+    mod_01_num: "Modul 01", mod_01_title: "Ihr Arbeitsplatz", mod_01_desc: "Richten Sie Ihr Home-Office professionell ein. Ergonomie, Ausstattung, Beleuchtung und produktive Umgebung.",
+    mod_02_num: "Modul 02", mod_02_title: "Digitale Organisation", mod_02_desc: "Meistern Sie Cloud-Speicher, Ordnerstrukturen, E-Mail-Management und Kalenderblockierung.",
+    mod_03_num: "Modul 03", mod_03_title: "Wesentliches Office", mod_03_desc: "Professionelle Dokumente, Tabellen zur Aufgabenverfolgung und schnelle Präsentationen.",
+    mod_04_num: "Modul 04", mod_04_title: "Kommunikation", mod_04_desc: "Videoanrufe, Etikette, klare professionelle Kommunikation. Jedes Meeting zählt.",
+    mod_05_num: "Modul 05", mod_05_title: "Produktivität", mod_05_desc: "Pomodoro-Technik, tägliche Priorisierung, Ablenkungsmanagement. Klüger arbeiten.",
+    mod_06_num: "Modul 06", mod_06_title: "Sicherheit", mod_06_desc: "Starke Passwörter, VPN, Backups, Phishing-Erkennung. Sicher von zuhause arbeiten.",
+    instructor_title: "Ihr Dozent",
+    instructor_role: "Home-Office Produktivitätsspezialist",
+    instructor_bio: "Mit über 10 Jahren Erfahrung in Remote-Arbeit und Teammanagement hat Guillermo Hunderten von Fachleuten geholfen, produktive Home-Offices aufzubauen.",
+    stat_years: "Jahre Erfahrung",
+    stat_students: "Studenten",
+    stat_rating: "Durchschnittsbewertung",
+    pricing_title: "Wählen Sie Ihren Plan",
+    pricing_sub: "Starten Sie noch heute Ihre Reise zu einem produktiven Home-Office",
+    plan_basic_name: "Basic", plan_basic_period: "Einmalig · Lebenslanger Zugang",
+    plan_basic_1: "3 Module (1-3)", plan_basic_2: "9 Videolektionen", plan_basic_3: "PDF-Leitfaden", plan_basic_4: "E-Mail-Support",
+    plan_complete_name: "Komplett", plan_complete_period: "Einmalig · Lebenslanger Zugang",
+    plan_complete_1: "Alle 6 Module", plan_complete_2: "18 Videolektionen", plan_complete_3: "~2h 45min gesamt", plan_complete_4: "Zertifikat mit QR", plan_complete_5: "Kostenlose Updates", plan_complete_6: "Prioritäts-Support",
+    plan_pro_name: "Pro", plan_pro_period: "Einmalig · Lebenslanger Zugang",
+    plan_pro_1: "Alles aus Komplett", plan_pro_2: "1-zu-1 Coaching", plan_pro_3: "Lebenslauf & LinkedIn", plan_pro_4: "Job-Tipps", plan_pro_5: "24h Support",
+    best_value: "⭐ BESTER WERT",
+    get_started: "Loslegen", enroll_now: "Einschreiben", go_pro: "Pro",
+    cert_title: "Ihr Zertifikat",
+    cert_sub: "Ein verifiziertes digitales Zertifikat mit QR-Code für Lebenslauf und LinkedIn",
+    qr_placeholder: "Ihr QR-Code Hier",
+    cert_name: "Teilnahmezertifikat",
+    cert_desc: "QR-verifiziert · Arbeitgeber können scannen",
+    cert_why_title: "Warum ein QR-Zertifikat?",
+    cert_why_1: "Arbeitgeber können sofort per QR-Code verifizieren",
+    cert_why_2: "Mit einem Klick zu LinkedIn hinzufügen",
+    cert_why_3: "Einzigartiger, manipulationssicherer Verifikationslink",
+    cert_why_4: "Enthält Kursstunden, Datum und Studentenname",
+    testimonials_title: "Was Studenten Sagen",
+    testimonial_1: "Dieser Kurs hat meine Arbeit von zuhause komplett verändert. Die Produktivitätstechniken allein sparen mir Stunden pro Woche.",
+    test_role_1: "Remote-Projektmanagerin",
+    testimonial_2: "Das QR-Zertifikat war ein Game-Changer für meine Bewerbungen. Arbeitgeber scannen und verifizieren meine Fähigkeiten.",
+    test_role_2: "Freiberuflicher Designer",
+    testimonial_3: "Von chaotisch zu komplett organisiert in nur zwei Wochen. Der Office-Teil ist den Preis allein wert.",
+    test_role_3: "Kundensupport-Leiter",
+    faq_title: "Häufig Gestellte Fragen",
+    faq_1_q: "Brauche ich Vorkenntnisse?", faq_1_a: "Nein! Dieser Kurs ist für Anfänger konzipiert. Wir beginnen bei den Grundlagen und bauen Schritt für Schritt auf.",
+    faq_2_q: "Wie lange dauert der Kurs?", faq_2_a: "Ca. 2 Stunden und 45 Minuten, verteilt auf 18 Videolektionen. Jedes Modul ist kompakt und fokussiert.",
+    faq_3_q: "Bekomme ich ein Zertifikat?", faq_3_a: "Ja! Nach Abschluss erhalten Sie ein digitales Zertifikat mit QR-Code zur Verifizierung.",
+    faq_4_q: "Gibt es Geld-zurück-Garantie?", faq_4_a: "Absolut. 7 Tage volle Rückerstattung. Wenn Sie nicht zufrieden sind, erstatten wir den Kaufpreis.",
+    faq_5_q: "Wie greife ich auf den Kurs zu?", faq_5_a: "Lebenslanger Zugriff von jedem Gerät — Computer, Tablet oder Telefon. Online oder offline.",
+    faq_6_q: "Welche Tools brauche ich?", faq_6_a: "Nur einen Computer und Internetverbindung. Wir behandeln kostenlose Tools und Office-Techniken.",
+    footer_desc: "Meistern Sie Remote-Arbeit. Bauen Sie Ihre Karriere von überall auf. Inklusive Zertifikat.",
+    footer_learn: "Lernen", footer_modules: "Module", footer_instructor: "Dozent", footer_pricing: "Preise", footer_cert: "Zertifikat",
+    footer_support: "Support", footer_company: "Unternehmen", footer_rights: "Alle Rechte vorbehalten."
+  },
+  es: {
+    nav_modules: "Módulos",
+    nav_instructor: "Instructor",
+    nav_pricing: "Precios",
+    badge: "🏆 Certificación Profesional Incluida",
+    hero_title1: "Trabaja desde Casa",
+    hero_title2: "Como un Profesional",
+    hero_sub: "Domina el trabajo remoto, organiza tu tiempo y construye tu carrera desde cualquier lugar. Curso completo con diploma QR certificado.",
+    lifetime: "· Acceso de por Vida",
+    cta_enroll: "Inscribirme Ahora",
+    cta_modules: "Ver Módulos",
+    trust_students: "10K+ Estudiantes",
+    trust_rating: "4.8 Puntuación",
+    trust_modules: "6 Módulos",
+    trust_cert: "Certificado",
+    modules_title: "Qué Aprenderás",
+    modules_sub: "6 módulos prácticos diseñados para transformar tu experiencia de home office",
+    mod_01_num: "Módulo 01", mod_01_title: "Tu Estación de Trabajo", mod_01_desc: "Configura tu home office como un profesional. Ergonomía, equipamiento, iluminación y ambiente productivo.",
+    mod_02_num: "Módulo 02", mod_02_title: "Organización Digital", mod_02_desc: "Domina el almacenamiento en la nube, estructura de carpetas, gestión de correo y calendario.",
+    mod_03_num: "Módulo 03", mod_03_title: "Office Esencial", mod_03_desc: "Documentos profesionales, hojas de cálculo para seguimiento y presentaciones rápidas. Plantillas incluidas.",
+    mod_04_num: "Módulo 04", mod_04_title: "Comunicación", mod_04_desc: "Videollamadas, etiqueta digital, escritura profesional clara. Haz que cada reunión cuente.",
+    mod_05_num: "Módulo 05", mod_05_title: "Productividad", mod_05_desc: "Técnica Pomodoro, priorización diaria, gestión de distracciones. Trabaja más inteligente.",
+    mod_06_num: "Módulo 06", mod_06_title: "Seguridad", mod_06_desc: "Contraseñas seguras, VPN, copias de seguridad, detección de phishing. Trabaja seguro desde casa.",
+    instructor_title: "Tu Instructor",
+    instructor_role: "Especialista en Productividad Home Office",
+    instructor_bio: "Con más de 10 años de experiencia en trabajo remoto y gestión de equipos, Guillermo ha ayudado a cientos de profesionales a construir home offices productivos.",
+    stat_years: "Años de Experiencia",
+    stat_students: "Estudiantes",
+    stat_rating: "Calificación Promedio",
+    pricing_title: "Elige tu Plan",
+    pricing_sub: "Comienza hoy tu viaje hacia un home office productivo",
+    plan_basic_name: "Básico", plan_basic_period: "Único · Acceso de por Vida",
+    plan_basic_1: "3 módulos (1-3)", plan_basic_2: "9 lecciones en video", plan_basic_3: "Guía PDF incluida", plan_basic_4: "Soporte por email",
+    plan_complete_name: "Completo", plan_complete_period: "Único · Acceso de por Vida",
+    plan_complete_1: "Los 6 módulos", plan_complete_2: "18 lecciones en video", plan_complete_3: "~2h 45min total", plan_complete_4: "Certificado con QR", plan_complete_5: "Actualizaciones gratis", plan_complete_6: "Soporte prioritario",
+    plan_pro_name: "Pro", plan_pro_period: "Único · Acceso de por Vida",
+    plan_pro_1: "Todo lo de Completo", plan_pro_2: "Sesión de coaching 1-a-1", plan_pro_3: "Revisión CV & LinkedIn", plan_pro_4: "Consejos de empleo", plan_pro_5: "Soporte 24h prioritario",
+    best_value: "⭐ MEJOR VALOR",
+    get_started: "Comenzar", enroll_now: "Inscribirme", go_pro: "Ir a Pro",
+    cert_title: "Tu Certificado",
+    cert_sub: "Un certificado digital verificado con código QR único para tu currículum y LinkedIn",
+    qr_placeholder: "Tu Código QR Aquí",
+    cert_name: "Certificado de Finalización",
+    cert_desc: "Verificado por QR · Los empleadores pueden escanear para confirmar",
+    cert_why_title: "¿Por qué un Certificado QR?",
+    cert_why_1: "Los empleadores verifican al instante escaneando el código QR",
+    cert_why_2: "Agrégalo a tu perfil de LinkedIn con un clic",
+    cert_why_3: "Enlace de verificación único e inviolable",
+    cert_why_4: "Incluye horas del curso, fecha y nombre del estudiante",
+    testimonials_title: "Lo que Dicen los Estudiantes",
+    testimonial_1: "Este curso transformó completamente mi forma de trabajar desde casa. Solo las técnicas de productividad me ahorran horas cada semana.",
+    test_role_1: "Gerente de Proyectos Remota",
+    testimonial_2: "El certificado QR fue un antes y después en mis solicitudes de empleo. Los empleadores escanean y verifican mis habilidades.",
+    test_role_2: "Diseñador Freelance",
+    testimonial_3: "Pasé del caos a estar completamente organizado en solo dos semanas. La sección de Office vale el precio por sí sola.",
+    test_role_3: "Líder de Soporte al Cliente",
+    faq_title: "Preguntas Frecuentes",
+    faq_1_q: "¿Necesito experiencia previa?", faq_1_a: "¡No! Este curso está diseñado para principiantes. Empezamos desde lo básico y avanzamos paso a paso.",
+    faq_2_q: "¿Cuánto dura el curso?", faq_2_a: "Aproximadamente 2 horas y 45 minutos en 18 lecciones en video. Cada módulo es corto y enfocado.",
+    faq_3_q: "¿Obtengo un certificado?", faq_3_a: "¡Sí! Al finalizar recibes un certificado digital con un código QR único para que los empleadores verifiquen.",
+    faq_4_q: "¿Hay garantía de devolución?", faq_4_a: "Absolutamente. Ofrecemos 7 días de garantía total. Si no estás satisfecho, te devolvemos tu dinero.",
+    faq_5_q: "¿Cómo accedo al curso?", faq_5_a: "Acceso de por vida desde cualquier dispositivo — computadora, tablet o teléfono. Online o descarga offline.",
+    faq_6_q: "¿Qué herramientas necesito?", faq_6_a: "Solo una computadora e internet. Cubrimos herramientas gratuitas y técnicas de Office que funcionan.",
+    footer_desc: "Domina el trabajo remoto. Construye tu carrera desde cualquier lugar. Certificación profesional incluida.",
+    footer_learn: "Aprende", footer_modules: "Módulos", footer_instructor: "Instructor", footer_pricing: "Precios", footer_cert: "Certificado",
+    footer_support: "Soporte", footer_company: "Empresa", footer_rights: "Todos los derechos reservados."
+  }
+};
+
+function switchLang(lang) {
+  const t = translations[lang] || translations.en;
+  document.querySelectorAll("[data-key]").forEach(el => {
+    const key = el.getAttribute("data-key");
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+}
+
+// Intersection Observer for fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+
+// Header scroll effect
+window.addEventListener("scroll", () => {
+  document.getElementById("header").classList.toggle("scrolled", window.scrollY > 80);
+});
+</script>
+</body>
+</html>
